@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Genea">
-  <rect width="64" height="64" rx="14" fill="#13141a"/>
-  <path d="M32 54V26" fill="none" stroke="#c8a96e" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M32 46C21 46 12 38 12 25C23 25 32 33 32 46Z" fill="#c8a96e"/>
-  <path d="M32 46C43 46 52 38 52 25C41 25 32 33 32 46Z" fill="#c8a96e" opacity="0.82"/>
-  <path d="M32 32C26 32 21 27 21 19C27 19 32 24 32 32Z" fill="#c8a96e"/>
-  <path d="M32 32C38 32 43 27 43 19C37 19 32 24 32 32Z" fill="#c8a96e" opacity="0.82"/>
-</svg>
