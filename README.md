@@ -1,16 +1,16 @@
 # Genea
 
-**Abra o editor: <https://lucasnogm.github.io/Genea/>**
+**Open the editor: <https://lucasnogm.github.io/Genea/>**
 
-Um editor de árvore genealógica para o navegador. Você cria pessoas, liga
-parentes, guarda fotos e notas, e exporta a árvore como imagem ou como
-página navegável. É um arquivo estático só, sem build e sem servidor.
+A family tree editor for the browser. You add people, link relatives, keep
+photos and notes, and export the tree as an image or as a browsable page.
+It is one static file, with no build step and no server.
 
-## Rodar localmente (opcional)
+## Run locally (optional)
 
-Você não precisa disto se usa o link acima. Para rodar na sua máquina,
-clone o repositório e abra o `index.html` no navegador. O arquivo funciona
-sem servidor. Se preferir um servidor local:
+You do not need this if you use the link above. To run the code on your own
+machine, clone the repository and open `index.html` in a browser. The file
+works without a server. If you prefer a local server:
 
 ```sh
 git clone https://github.com/LucasNogM/Genea.git
@@ -18,70 +18,72 @@ cd Genea
 python -m http.server 8000
 ```
 
-Depois acesse <http://localhost:8000>.
+Then visit <http://localhost:8000>.
 
-## Recursos
+## Features
 
-- **Pessoas.** Nome, sexo, nascimento e falecimento (data completa ou só o
-  ano), locais, residência, uma cor para o cartão e uma biografia.
-- **Relações.** Pai, mãe, filho, filha, cônjuge, ex-cônjuge, namorado(a),
-  noivo(a), enteado(a) e outro. A relação é lida nos dois sentidos: o mesmo
-  vínculo mostra "Pai" de um lado e "Filho" do outro. Os tipos disponíveis
-  mudam conforme o sexo da pessoa.
-- **Fotos.** Cada pessoa tem várias fotos, cada uma com um ano. A foto de
-  ano mais recente aparece no cartão. As fotos ficam dentro do arquivo
-  salvo, então a árvore viaja completa.
-- **Canvas livre.** Arraste as pessoas, dê zoom com a roda ou os botões e
-  mova a tela arrastando o fundo. O botão Organizar refaz o layout, e o
-  Ajustar enquadra a árvore inteira.
-- **Notas do projeto.** Um campo para fontes e observações da árvore.
-- **Busca.** Filtre a lista de pessoas pelo nome.
-- **Salvar e abrir.** Salvar gera um arquivo `.genea.json` com pessoas,
-  relações, notas e fotos. Abrir carrega esse arquivo de volta.
-- **Exportar.** Imagem PNG da árvore, ou um HTML interativo com zoom, pan e
-  detalhes da pessoa.
+- **People.** Name, gender, birth and death (full date or year only),
+  places, residence, a card color and a short biography.
+- **Relations.** Father, mother, son, daughter, spouse, ex-spouse,
+  boyfriend/girlfriend, fiancé(e), stepchild and other. Each link reads in
+  both directions: the same edge shows "Father" on one side and "Son" on the
+  other. The types offered depend on the person's gender.
+- **Photos.** Each person has several photos, each with a year. The photo
+  with the newest year appears on the card. Photos are stored inside the
+  saved file, so the tree travels whole.
+- **Free canvas.** Drag people, zoom with the wheel or the buttons, and pan
+  by dragging the background. The Arrange button rebuilds the layout, and
+  Fit frames the whole tree.
+- **Project notes.** One field for sources and remarks about the tree.
+- **Search.** Filter the people list by name.
+- **Save and open.** Save writes a `.genea.json` file with people,
+  relations, notes and photos. Open loads that file back.
+- **Export.** A PNG image of the tree, or an interactive HTML page with
+  zoom, pan and person details.
 
-O projeto fica na memória da aba. Nada é enviado a servidor e nada é
-gravado automático no navegador, então use Salvar (ou Ctrl+S) para guardar
-o arquivo.
+The project lives in the browser tab memory. Nothing goes to a server and
+nothing is stored automatically in the browser, so use Save (or Ctrl+S) to
+keep the file.
 
-## Controles
+## Controls
 
-| Ação | Como |
+| Action | How |
 |---|---|
-| Adicionar pessoa | Botão `+ Pessoa` |
-| Selecionar | Ferramenta Selecionar, ou tecla `V` |
-| Conectar duas pessoas | Ferramenta Conectar, ou tecla `C` |
-| Editar pessoa | Clique no cartão e use o painel da direita |
-| Arrastar pessoa | Arraste o cartão |
-| Mover a tela | Arraste o fundo do canvas |
-| Zoom | Roda do mouse, botões, ou `+` e `-` |
-| Enquadrar a árvore | Botão Ajustar, ou tecla `F` |
-| Organizar o layout | Botão Organizar |
-| Apagar pessoa | Tecla `Delete` com a pessoa selecionada |
-| Fechar janela | Tecla `Esc` |
-| Salvar arquivo | Botão Salvar, ou `Ctrl+S` |
+| Add a person | `+ Person` button |
+| Select | Select tool, or the `V` key |
+| Connect two people | Connect tool, or the `C` key |
+| Edit a person | Click the card and use the right panel |
+| Move a person | Drag the card |
+| Pan | Drag the canvas background |
+| Zoom | Mouse wheel, the buttons, or `+` and `-` |
+| Fit the tree | Fit button, or the `F` key |
+| Arrange the layout | Arrange button |
+| Delete a person | `Delete` key with the person selected |
+| Close a window | `Esc` key |
+| Save the file | Save button, or `Ctrl+S` |
 
-## Arquivos
+## Files
 
-| Arquivo | Papel |
+| File | Role |
 |---|---|
-| `index.html` | Página inteira: estrutura, estilo e código |
-| `.gitmessage` | Modelo de mensagem de commit |
+| `index.html` | The whole page: structure, style and code |
+| `favicon.svg` | Tab icon: a gold leaf on a dark tile |
+| `.gitmessage` | Commit message template |
 
-Não há gerenciador de pacotes nem etapa de build. O HTML, o CSS e o
-JavaScript ficam todos no `index.html`.
+There is no package manager and no build step. The HTML, the CSS and the
+JavaScript all live in `index.html`.
 
-## Publicação
+## Deploy
 
-O repositório é publicado com GitHub Pages da branch `main`, na raiz, em
-<https://lucasnogm.github.io/Genea/>. Um push para `main` atualiza o site.
-Por ser um site estático, qualquer outro host estático também serve.
+This repository is published with GitHub Pages from the `main` branch, root
+folder, at <https://lucasnogm.github.io/Genea/>. A push to `main` updates the
+live site. The folder is a plain static site, so any other static host also
+works.
 
-## Notas
+## Notes
 
-- As imagens exportadas usam as fontes Fraunces, DM Sans e DM Mono do
-  Google Fonts. O arquivo salvo guarda as fotos como texto (data URL), então
-  arquivos com muitas fotos ficam grandes.
-- O tema é escuro e fixo.
-- A interface está em português.
+- Exported images use the Fraunces, DM Sans and DM Mono fonts from Google
+  Fonts. The saved file keeps photos as text (data URL), so files with many
+  photos get large.
+- The theme is dark and fixed.
+- The interface is in Portuguese.
