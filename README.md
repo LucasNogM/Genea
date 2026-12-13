@@ -43,7 +43,7 @@ Then visit <http://localhost:8000>.
 
 The project lives in the browser tab memory. Nothing goes to a server and
 nothing is stored automatically in the browser, so use Save (or Ctrl+S) to
-keep the file.
+keep the file. The only thing kept in the browser is the language choice.
 
 ## Controls
 
@@ -87,4 +87,9 @@ works.
   Fonts. The saved file keeps photos as text (data URL), so files with many
   photos get large.
 - The theme is dark and fixed.
-- The interface is in Portuguese.
+- The interface comes in English, Portuguese and Spanish. English is the
+  default; on the first visit the page follows the browser language. The
+  language button (top right, next to `+ Person`) switches it, and the choice
+  stays in the browser (`localStorage`, key `genea.lang`). `?lang=en`, `?lang=pt`
+  or `?lang=es` in the address also sets it. Exported pages use the language
+  that is selected at export time.

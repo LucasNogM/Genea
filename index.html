@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,6 +36,17 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 .tb-sep{width:1px;height:20px;background:var(--border);margin:0 3px;}
 .tb-btn.primary{background:var(--accent);border-color:var(--accent);color:#1a160e;font-weight:600;}
 .tb-btn.primary:hover{background:#d4b87a;}
+
+/* ── LANGUAGE SELECTOR ── */
+.lang-wrap{position:relative;flex-shrink:0;margin-left:8px;}
+.lang-btn{background:#7ea6d91a;border:1px solid #7ea6d955;color:#9dc0e8;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.5px;padding:5px 9px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;}
+.lang-btn:hover{background:#7ea6d92e;border-color:#7ea6d9aa;color:#bcd7f5;}
+.lang-btn svg{opacity:.8;}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--surface2);border:1px solid #7ea6d955;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.6);padding:4px;z-index:300;min-width:140px;}
+.lang-opt{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 9px;border-radius:5px;cursor:pointer;text-align:left;}
+.lang-opt:hover{background:var(--surface3);color:var(--text);}
+.lang-opt .lang-code{font-family:'DM Mono',monospace;font-size:10px;color:#9dc0e8;width:20px;}
+.lang-opt.active{color:#9dc0e8;background:#7ea6d91f;}
 
 /* ── BODY ── */
 .body{display:flex;flex:1;overflow:hidden;min-height:0;}
@@ -244,36 +255,46 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <div class="topbar">
   <div class="logo"><img src="assets/logo-64.png" alt="Genea"></div>
   <div class="project-name-wrap">
-    <input class="project-name-input" id="projectName" value="Nome da Família" oninput="updateFamilyTitle();markUnsaved()">
+    <input class="project-name-input" id="projectName" value="" oninput="updateFamilyTitle();markUnsaved()">
     <div class="save-dot" id="saveDot"></div>
   </div>
   <div class="topbar-tools">
     <button class="tb-btn" id="toolSelect" onclick="setTool('select')">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7 18 3-7 7-3z"/></svg>Selecionar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7 18 3-7 7-3z"/></svg><span data-i18n="select">Select</span>
     </button>
     <button class="tb-btn" id="toolConnect" onclick="setTool('connect')">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h4a4 4 0 0 1 4 4v2"/></svg>Conectar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h4a4 4 0 0 1 4 4v2"/></svg><span data-i18n="connect">Connect</span>
     </button>
     <div class="tb-sep"></div>
     <button class="tb-btn" onclick="autoLayout();renderAll();setTimeout(fitView,60)">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Organizar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="arrange">Arrange</span>
     </button>
     <button class="tb-btn" onclick="fitView()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>Ajustar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span data-i18n="fit">Fit</span>
     </button>
     <div class="tb-sep"></div>
     <button class="tb-btn" onclick="openExportModal()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="exportBtn">Export</span>
     </button>
     <button class="tb-btn" onclick="saveProject()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Salvar
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span data-i18n="save">Save</span>
     </button>
     <button class="tb-btn" onclick="openImport()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Abrir
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span data-i18n="openBtn">Open</span>
     </button>
   </div>
   <div style="flex-shrink:0">
-    <button class="tb-btn primary" onclick="openAddPerson()">+ Pessoa</button>
+    <button class="tb-btn primary" onclick="openAddPerson()"><span data-i18n="addPersonBtn">+ Person</span></button>
+  </div>
+  <div class="lang-wrap">
+    <button class="lang-btn" id="langBtn" onclick="toggleLangMenu(event)" data-i18n-title="language"><span id="langCode">EN</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="lang-menu" id="langMenu" style="display:none">
+      <button class="lang-opt" data-lang="en" onclick="setLang('en')"><span class="lang-code">EN</span>English</button>
+      <button class="lang-opt" data-lang="pt" onclick="setLang('pt')"><span class="lang-code">PT</span>Português</button>
+      <button class="lang-opt" data-lang="es" onclick="setLang('es')"><span class="lang-code">ES</span>Español</button>
+    </div>
   </div>
 </div>
 
@@ -283,20 +304,20 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <div class="act-bar">
   <button class="act-btn active" id="act-people" onclick="toggleSidebar('people')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span class="act-tip">Pessoas</span>
+    <span class="act-tip" data-i18n="people">People</span>
   </button>
   <button class="act-btn" id="act-relations" onclick="toggleSidebar('relations')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-    <span class="act-tip">Relações</span>
+    <span class="act-tip" data-i18n="relations">Relations</span>
   </button>
   <button class="act-btn" id="act-notes" onclick="toggleSidebar('notes')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    <span class="act-tip">Notas</span>
+    <span class="act-tip" data-i18n="notes">Notes</span>
   </button>
   <div class="act-spacer"></div>
   <button class="act-btn" onclick="clearAll()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
-    <span class="act-tip">Limpar tudo</span>
+    <span class="act-tip" data-i18n="clearAll">Clear all</span>
   </button>
 </div>
 
@@ -304,29 +325,29 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <div class="sidebar open" id="sidebar">
 <div class="sidebar-inner">
   <div id="panel-people" style="display:flex;flex-direction:column;height:100%">
-    <div class="sb-header"><span class="sb-title">Pessoas</span></div>
+    <div class="sb-header"><span class="sb-title" data-i18n="people">People</span></div>
     <div class="sb-body">
-      <input class="search-input" id="searchInput" placeholder="Buscar pessoa…" oninput="renderPeopleList()">
+      <input class="search-input" id="searchInput" data-i18n-ph="searchPersonPh" placeholder="Search person…" oninput="renderPeopleList()">
       <div id="peopleList"></div>
       <button class="add-btn" onclick="openAddPerson()">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Adicionar Pessoa
+        <span data-i18n="addPersonListBtn">Add Person</span>
       </button>
     </div>
   </div>
   <div id="panel-relations" style="display:none;flex-direction:column;height:100%">
-    <div class="sb-header"><span class="sb-title">Relações</span></div>
+    <div class="sb-header"><span class="sb-title" data-i18n="relations">Relations</span></div>
     <div class="sb-body">
-      <div class="sec-label">Tipos</div>
+      <div class="sec-label" data-i18n="types">Types</div>
       <div class="rel-grid" id="relTypesList"></div>
-      <div class="sec-label">Conexões</div>
+      <div class="sec-label" data-i18n="connections">Connections</div>
       <div id="edgesList"></div>
     </div>
   </div>
   <div id="panel-notes" style="display:none;flex-direction:column;height:100%">
-    <div class="sb-header"><span class="sb-title">Notas do Projeto</span></div>
+    <div class="sb-header"><span class="sb-title" data-i18n="projectNotes">Project Notes</span></div>
     <div class="sb-body">
-      <textarea class="prop-textarea" id="projectNotes" placeholder="Escreva notas, fontes, observações…" style="width:100%;min-height:200px;" oninput="markUnsaved()"></textarea>
+      <textarea class="prop-textarea" id="projectNotes" data-i18n-ph="projectNotesPh" placeholder="Write notes, sources, remarks…" style="width:100%;min-height:200px;" oninput="markUnsaved()"></textarea>
     </div>
   </div>
 </div>
@@ -336,7 +357,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <div class="canvas-wrap" id="canvasWrap">
   <div class="canvas-bg"></div>
   <div class="family-title-overlay">
-    <div class="family-title-text" id="familyTitleText">Nome da Família</div>
+    <div class="family-title-text" id="familyTitleText"></div>
   </div>
   <div class="canvas-stage" id="canvasStage"
     onmousedown="onStageMD(event)" onmousemove="onStageMM(event)"
@@ -352,9 +373,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
     <button class="zoom-btn" onclick="addZoom(.12)">+</button>
   </div>
   <div class="stats-bar">
-    <span id="statPeople">0 pessoas</span>
+    <span id="statPeople"></span>
     <span>·</span>
-    <span id="statEdges">0 relações</span>
+    <span id="statEdges"></span>
   </div>
 </div>
 
@@ -362,7 +383,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <div class="props-panel">
   <div class="no-sel" id="noSel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    Clique em uma pessoa no canvas para ver e editar suas informações.
+    <span data-i18n="noSelection">Click a person on the canvas to view and edit their information.</span>
   </div>
   <div id="personProps" style="display:none"></div>
 </div>
@@ -372,42 +393,42 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <!-- ADD/EDIT PERSON MODAL -->
 <div class="modal-overlay" id="modalAddPerson" style="display:none">
 <div class="modal">
-  <div class="modal-title" id="modalPersonTitle">Nova Pessoa</div>
-  <div class="modal-sub">Preencha as informações. Gerencie as fotos no painel de propriedades.</div>
-  <div class="modal-row"><span class="modal-label">Nome</span><input class="modal-input" id="addName" placeholder="Nome completo"></div>
-  <div class="modal-row"><span class="modal-label">Sexo</span>
+  <div class="modal-title" id="modalPersonTitle" data-i18n="newPerson">New Person</div>
+  <div class="modal-sub" data-i18n="addPersonSub">Fill in the information. Manage photos in the properties panel.</div>
+  <div class="modal-row"><span class="modal-label" data-i18n="name">Name</span><input class="modal-input" id="addName" data-i18n-ph="namePh" placeholder="Full name"></div>
+  <div class="modal-row"><span class="modal-label" data-i18n="gender">Gender</span>
     <select class="modal-select" id="addGender">
-      <option value="">Não informado</option>
-      <option value="M">Masculino</option>
-      <option value="F">Feminino</option>
-      <option value="O">Outro</option>
+      <option value="" data-i18n="genderUnset">Not specified</option>
+      <option value="M" data-i18n="male">Male</option>
+      <option value="F" data-i18n="female">Female</option>
+      <option value="O" data-i18n="otherGender">Other</option>
     </select>
   </div>
-  <div class="modal-row align-top"><span class="modal-label">Nascimento</span>
+  <div class="modal-row align-top"><span class="modal-label" data-i18n="birth">Birth</span>
     <div class="date-field">
       <input class="modal-input" id="addBirthDate" type="date" onchange="onDateInputChange('addBirth')">
-      <input class="modal-input year-input" id="addBirthYear" type="text" inputmode="numeric" maxlength="4" placeholder="ou ano" oninput="onYearInputChange(this,'addBirth')">
+      <input class="modal-input year-input" id="addBirthYear" type="text" inputmode="numeric" maxlength="4" data-i18n-ph="yearPh" placeholder="or year" oninput="onYearInputChange(this,'addBirth')">
     </div>
   </div>
-  <div class="modal-row"><span class="modal-label">Loc. nasc.</span><input class="modal-input" id="addBirthPlace" placeholder="Cidade, País"></div>
-  <div class="modal-row align-top"><span class="modal-label">Falecimento</span>
+  <div class="modal-row"><span class="modal-label" data-i18n="birthplace">Birthplace</span><input class="modal-input" id="addBirthPlace" data-i18n-ph="placePh" placeholder="City, Country"></div>
+  <div class="modal-row align-top"><span class="modal-label" data-i18n="death">Death</span>
     <div class="date-field">
       <input class="modal-input" id="addDeathDate" type="date" onchange="onDateInputChange('addDeath')">
-      <input class="modal-input year-input" id="addDeathYear" type="text" inputmode="numeric" maxlength="4" placeholder="ou ano" oninput="onYearInputChange(this,'addDeath')">
+      <input class="modal-input year-input" id="addDeathYear" type="text" inputmode="numeric" maxlength="4" data-i18n-ph="yearPh" placeholder="or year" oninput="onYearInputChange(this,'addDeath')">
     </div>
   </div>
-  <div class="modal-row"><span class="modal-label">Loc. morte</span><input class="modal-input" id="addDeathPlace" placeholder="Cidade, País"></div>
-  <div class="modal-row"><span class="modal-label">Residência</span><input class="modal-input" id="addResidence" placeholder="Cidade, País (atual)"></div>
-  <div class="modal-row"><span class="modal-label">Cor</span>
+  <div class="modal-row"><span class="modal-label" data-i18n="deathplace">Deathplace</span><input class="modal-input" id="addDeathPlace" data-i18n-ph="placePh" placeholder="City, Country"></div>
+  <div class="modal-row"><span class="modal-label" data-i18n="residence">Residence</span><input class="modal-input" id="addResidence" data-i18n-ph="residencePh" placeholder="City, Country (current)"></div>
+  <div class="modal-row"><span class="modal-label" data-i18n="color">Color</span>
     <div class="color-field">
       <input type="hidden" id="addColor" value="">
       <input class="modal-input color-picker empty" type="color" id="addColorPicker" value="#c8a96e" onchange="setModalColor(this.value)">
-      <button class="modal-btn icon-only" type="button" onclick="clearModalColor()" title="Remover cor">∅</button>
+      <button class="modal-btn icon-only" type="button" onclick="clearModalColor()" data-i18n-title="removeColor" title="Remove color">∅</button>
     </div>
   </div>
   <div class="modal-footer">
-    <button class="modal-btn" onclick="closeModal('modalAddPerson')">Cancelar</button>
-    <button class="modal-btn primary" onclick="savePerson()">Salvar</button>
+    <button class="modal-btn" onclick="closeModal('modalAddPerson')" data-i18n="cancel">Cancel</button>
+    <button class="modal-btn primary" onclick="savePerson()" data-i18n="save">Save</button>
   </div>
 </div>
 </div>
@@ -415,27 +436,27 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <!-- PHOTOS MODAL -->
 <div class="modal-overlay" id="modalPhotos" style="display:none">
 <div class="modal" style="width:460px">
-  <div class="modal-title">Fotos — <span id="photosModalName"></span></div>
-  <div class="modal-sub">Edite o ano diretamente abaixo de cada imagem. A foto com o <strong>ano mais recente</strong> é exibida como principal no cartão.</div>
+  <div class="modal-title"><span data-i18n="photosWord">Photos</span> — <span id="photosModalName"></span></div>
+  <div class="modal-sub" id="photosModalSub"></div>
   <div class="photo-modal-grid" id="photosModalGrid"></div>
   <input type="file" id="photoFileInput" accept="image/*" style="display:none" onchange="onPhotoFileChosen(this)">
-  <div class="modal-footer"><button class="modal-btn primary" onclick="closeModal('modalPhotos')">Fechar</button></div>
+  <div class="modal-footer"><button class="modal-btn primary" onclick="closeModal('modalPhotos')" data-i18n="close">Close</button></div>
 </div>
 </div>
 
 <!-- CONNECT MODAL -->
 <div class="modal-overlay" id="modalConnect" style="display:none">
 <div class="modal" style="width:400px">
-  <div class="modal-title">Definir Relação</div>
+  <div class="modal-title" data-i18n="defineRelation">Set Relation</div>
   <div style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.6">
-    Qual é a relação de <strong id="connectFromName" style="color:var(--accent)"></strong>
-    com <strong id="connectToName" style="color:var(--accent)"></strong>?
+    <span data-i18n="relationOf">What is the relation of</span> <strong id="connectFromName" style="color:var(--accent)"></strong>
+    <span data-i18n="relationWith">with</span> <strong id="connectToName" style="color:var(--accent)"></strong>?
   </div>
   <div class="rel-type-grid" id="relTypeGrid"></div>
   <div id="connectHint" style="font-size:10px;color:var(--text3);margin-top:8px;min-height:14px"></div>
   <div class="modal-footer">
-    <button class="modal-btn" onclick="closeModal('modalConnect')">Cancelar</button>
-    <button class="modal-btn primary" id="confirmConnectBtn" onclick="confirmConnect()">Confirmar</button>
+    <button class="modal-btn" onclick="closeModal('modalConnect')" data-i18n="cancel">Cancel</button>
+    <button class="modal-btn primary" id="confirmConnectBtn" onclick="confirmConnect()" data-i18n="confirm">Confirm</button>
   </div>
 </div>
 </div>
@@ -444,13 +465,13 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <!-- CHOOSE RELATION PERSON MODAL -->
 <div class="modal-overlay" id="modalChooseRelationPerson" style="display:none">
 <div class="modal" style="width:390px">
-  <div class="modal-title">Adicionar Relação</div>
-  <div class="modal-sub">Selecione a pessoa que terá uma relação com <strong id="relationPersonSourceName" style="color:var(--accent)"></strong>.</div>
-  <input class="search-input" id="relationPersonSearch" placeholder="Buscar pessoa…" oninput="renderRelationPersonList()" style="margin-bottom:10px">
+  <div class="modal-title" data-i18n="chooseRelation">Add Relation</div>
+  <div class="modal-sub"><span data-i18n="chooseRelationSub">Select the person that will have a relation with</span> <strong id="relationPersonSourceName" style="color:var(--accent)"></strong>.</div>
+  <input class="search-input" id="relationPersonSearch" data-i18n-ph="searchPersonPh" placeholder="Search person…" oninput="renderRelationPersonList()" style="margin-bottom:10px">
   <div class="choose-person-list" id="relationPersonList"></div>
   <div class="modal-footer">
-    <button class="modal-btn" onclick="closeModal('modalChooseRelationPerson')">Cancelar</button>
-    <button class="modal-btn primary" id="relationPersonConfirm" onclick="confirmRelationPersonSelection()" disabled>Continuar</button>
+    <button class="modal-btn" onclick="closeModal('modalChooseRelationPerson')" data-i18n="cancel">Cancel</button>
+    <button class="modal-btn primary" id="relationPersonConfirm" onclick="confirmRelationPersonSelection()" data-i18n="continueBtn" disabled>Continue</button>
   </div>
 </div>
 </div>
@@ -458,11 +479,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <!-- CONFIRM MODAL -->
 <div class="modal-overlay" id="modalConfirm" style="display:none">
 <div class="modal" style="width:360px">
-  <div class="modal-title" id="confirmTitle">Confirmar</div>
-  <div class="modal-sub" id="confirmMessage">Tem certeza?</div>
+  <div class="modal-title" id="confirmTitle"></div>
+  <div class="modal-sub" id="confirmMessage"></div>
   <div class="modal-footer">
-    <button class="modal-btn" onclick="closeConfirmModal()">Cancelar</button>
-    <button class="modal-btn danger" id="confirmActionBtn" onclick="runConfirmAction()">Confirmar</button>
+    <button class="modal-btn" onclick="closeConfirmModal()" data-i18n="cancel">Cancel</button>
+    <button class="modal-btn danger" id="confirmActionBtn" onclick="runConfirmAction()"></button>
   </div>
 </div>
 </div>
@@ -470,8 +491,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 <!-- EXPORT MODAL -->
 <div class="modal-overlay" id="modalExport" style="display:none">
 <div class="modal" style="width:360px">
-  <div class="modal-title">Exportar Árvore</div>
-  <div class="modal-sub">Escolha o formato de exportação.</div>
+  <div class="modal-title" data-i18n="exportTree">Export Tree</div>
+  <div class="modal-sub" data-i18n="exportSub">Choose the export format.</div>
   <div style="display:flex;flex-direction:column;gap:10px">
     <button class="export-opt-btn" onclick="exportImage()">
       <div style="display:flex;align-items:center;gap:12px">
@@ -479,8 +500,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         </div>
         <div style="text-align:left">
-          <div style="font-weight:600;font-size:13px;color:var(--text)">Imagem PNG</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:2px">Captura estática da árvore como imagem</div>
+          <div style="font-weight:600;font-size:13px;color:var(--text)" data-i18n="pngTitle">PNG Image</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px" data-i18n="pngSub">Static snapshot of the tree as an image</div>
         </div>
       </div>
     </button>
@@ -490,14 +511,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
         <div style="text-align:left">
-          <div style="font-weight:600;font-size:13px;color:var(--text)">HTML Interativo</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:2px">Página navegável com zoom, pan e detalhes ao passar o mouse</div>
+          <div style="font-weight:600;font-size:13px;color:var(--text)" data-i18n="htmlTitle">Interactive HTML</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px" data-i18n="htmlSub">Browsable page with zoom, pan and hover details</div>
         </div>
       </div>
     </button>
   </div>
   <div class="modal-footer" style="margin-top:16px">
-    <button class="modal-btn" onclick="closeModal('modalExport')">Cancelar</button>
+    <button class="modal-btn" onclick="closeModal('modalExport')" data-i18n="cancel">Cancel</button>
   </div>
 </div>
 </div>
@@ -519,6 +540,191 @@ let photosModalPersonId=null;
 let selectedRelType=null, unsaved=false, idCounter=1;
 let relationPickerSourceId=null, relationPickerSelectedId=null;
 let confirmActionCallback=null;
+
+// ══════════════════════════════════════════════════════
+// I18N — one entry per text, three languages
+// ══════════════════════════════════════════════════════
+const I18N={
+  pageTitle:{en:'Genea – Free Online Family Tree Maker',pt:'Genea – Criador de Árvore Genealógica Online Grátis',es:'Genea – Creador de Árbol Genealógico Online Gratis'},
+  language:{en:'Language',pt:'Idioma',es:'Idioma'},
+  select:{en:'Select',pt:'Selecionar',es:'Seleccionar'},
+  connect:{en:'Connect',pt:'Conectar',es:'Conectar'},
+  arrange:{en:'Arrange',pt:'Organizar',es:'Organizar'},
+  fit:{en:'Fit',pt:'Ajustar',es:'Ajustar'},
+  exportBtn:{en:'Export',pt:'Exportar',es:'Exportar'},
+  save:{en:'Save',pt:'Salvar',es:'Guardar'},
+  openBtn:{en:'Open',pt:'Abrir',es:'Abrir'},
+  addPersonBtn:{en:'+ Person',pt:'+ Pessoa',es:'+ Persona'},
+  defaultFamilyName:{en:'Family Name',pt:'Nome da Família',es:'Nombre de la Familia'},
+  people:{en:'People',pt:'Pessoas',es:'Personas'},
+  relations:{en:'Relations',pt:'Relações',es:'Relaciones'},
+  notes:{en:'Notes',pt:'Notas',es:'Notas'},
+  clearAll:{en:'Clear all',pt:'Limpar tudo',es:'Borrar todo'},
+  searchPersonPh:{en:'Search person…',pt:'Buscar pessoa…',es:'Buscar persona…'},
+  addPersonListBtn:{en:'Add Person',pt:'Adicionar Pessoa',es:'Añadir Persona'},
+  types:{en:'Types',pt:'Tipos',es:'Tipos'},
+  connections:{en:'Connections',pt:'Conexões',es:'Conexiones'},
+  projectNotes:{en:'Project Notes',pt:'Notas do Projeto',es:'Notas del Proyecto'},
+  projectNotesPh:{en:'Write notes, sources, remarks…',pt:'Escreva notas, fontes, observações…',es:'Escriba notas, fuentes, observaciones…'},
+  noSelection:{en:'Click a person on the canvas to view and edit their information.',pt:'Clique em uma pessoa no canvas para ver e editar suas informações.',es:'Haga clic en una persona del lienzo para ver y editar su información.'},
+  newPerson:{en:'New Person',pt:'Nova Pessoa',es:'Nueva Persona'},
+  editPerson:{en:'Edit Person',pt:'Editar Pessoa',es:'Editar Persona'},
+  addPersonSub:{en:'Fill in the information. Manage photos in the properties panel.',pt:'Preencha as informações. Gerencie as fotos no painel de propriedades.',es:'Complete la información. Gestione las fotos en el panel de propiedades.'},
+  name:{en:'Name',pt:'Nome',es:'Nombre'},
+  namePh:{en:'Full name',pt:'Nome completo',es:'Nombre completo'},
+  gender:{en:'Gender',pt:'Sexo',es:'Sexo'},
+  genderUnset:{en:'Not specified',pt:'Não informado',es:'No especificado'},
+  male:{en:'Male',pt:'Masculino',es:'Masculino'},
+  female:{en:'Female',pt:'Feminino',es:'Femenino'},
+  otherGender:{en:'Other',pt:'Outro',es:'Otro'},
+  birth:{en:'Birth',pt:'Nascimento',es:'Nacimiento'},
+  death:{en:'Death',pt:'Falecimento',es:'Fallecimiento'},
+  birthplace:{en:'Birthplace',pt:'Local de nasc.',es:'Lugar de nac.'},
+  deathplace:{en:'Deathplace',pt:'Local de morte',es:'Lugar de muerte'},
+  residence:{en:'Residence',pt:'Residência',es:'Residencia'},
+  placePh:{en:'City, Country',pt:'Cidade, País',es:'Ciudad, País'},
+  residencePh:{en:'City, Country (current)',pt:'Cidade, País (atual)',es:'Ciudad, País (actual)'},
+  yearPh:{en:'or year',pt:'ou ano',es:'o año'},
+  color:{en:'Color',pt:'Cor',es:'Color'},
+  removeColor:{en:'Remove color',pt:'Remover cor',es:'Quitar color'},
+  cancel:{en:'Cancel',pt:'Cancelar',es:'Cancelar'},
+  close:{en:'Close',pt:'Fechar',es:'Cerrar'},
+  confirm:{en:'Confirm',pt:'Confirmar',es:'Confirmar'},
+  continueBtn:{en:'Continue',pt:'Continuar',es:'Continuar'},
+  identity:{en:'Identity',pt:'Identidade',es:'Identidad'},
+  photosWord:{en:'Photos',pt:'Fotos',es:'Fotos'},
+  photosCount:{en:'Photos ({n})',pt:'Fotos ({n})',es:'Fotos ({n})'},
+  manage:{en:'Manage',pt:'Gerenciar',es:'Gestionar'},
+  yearShort:{en:'no year',pt:'s/ano',es:'s/año'},
+  viewMore:{en:'View +',pt:'Ver +',es:'Ver +'},
+  add:{en:'Add',pt:'Adicionar',es:'Añadir'},
+  mainPhoto:{en:'Main: {v}',pt:'Principal: {v}',es:'Principal: {v}'},
+  unknownYear:{en:'unknown year',pt:'ano desconhecido',es:'año desconocido'},
+  date:{en:'Date',pt:'Data',es:'Fecha'},
+  place:{en:'Place',pt:'Local',es:'Lugar'},
+  currentResidence:{en:'Current Residence',pt:'Residência Atual',es:'Residencia Actual'},
+  relationsCount:{en:'Relations ({n})',pt:'Relações ({n})',es:'Relaciones ({n})'},
+  noConnectionsYet:{en:'No connections yet.',pt:'Nenhuma conexão ainda.',es:'Aún no hay conexiones.'},
+  noConnections:{en:'No connections.',pt:'Nenhuma conexão.',es:'Ninguna conexión.'},
+  addRelation:{en:'+ Add relation',pt:'+ Adicionar relação',es:'+ Añadir relación'},
+  biography:{en:'Biography',pt:'Biografia',es:'Biografía'},
+  bioPh:{en:'Write a biography, key facts, occupation…',pt:'Escreva uma biografia, fatos relevantes, ocupação…',es:'Escriba una biografía, datos clave, ocupación…'},
+  removePerson:{en:'Remove person',pt:'Remover pessoa',es:'Eliminar persona'},
+  remove:{en:'Remove',pt:'Remover',es:'Eliminar'},
+  died:{en:'Deceased',pt:'Falecido',es:'Fallecido'},
+  edit:{en:'Edit',pt:'Editar',es:'Editar'},
+  personOne:{en:'1 person',pt:'1 pessoa',es:'1 persona'},
+  personMany:{en:'{n} people',pt:'{n} pessoas',es:'{n} personas'},
+  relationOne:{en:'1 relation',pt:'1 relação',es:'1 relación'},
+  relationMany:{en:'{n} relations',pt:'{n} relações',es:'{n} relaciones'},
+  removePersonTitle:{en:'Remove person',pt:'Remover pessoa',es:'Eliminar persona'},
+  removePersonMsg:{en:'Remove <strong>{name}</strong> and all their relations?',pt:'Deseja remover <strong>{name}</strong> e todas as suas relações?',es:'¿Desea eliminar a <strong>{name}</strong> y todas sus relaciones?'},
+  removeEdgeMsg:{en:'Remove "{rel}" between {from} and {to}?',pt:'Remover "{rel}" de {from} com {to}?',es:'¿Quitar "{rel}" entre {from} y {to}?'},
+  clearAllMsg:{en:'Clear the whole tree?',pt:'Limpar toda a árvore?',es:'¿Borrar todo el árbol?'},
+  noPeopleExport:{en:'Add people before exporting.',pt:'Adicione pessoas antes de exportar.',es:'Añada personas antes de exportar.'},
+  invalidFile:{en:'Invalid file. Use a .json file exported by Genea.',pt:'Arquivo inválido. Use um arquivo .json exportado pelo Genea.',es:'Archivo inválido. Use un archivo .json exportado por Genea.'},
+  defineRelation:{en:'Set Relation',pt:'Definir Relação',es:'Definir Relación'},
+  relationOf:{en:'What is the relation of',pt:'Qual é a relação de',es:'¿Cuál es la relación de'},
+  relationWith:{en:'with',pt:'com',es:'con'},
+  chooseRelation:{en:'Add Relation',pt:'Adicionar Relação',es:'Añadir Relación'},
+  chooseRelationSub:{en:'Select the person that will have a relation with',pt:'Selecione a pessoa que terá uma relação com',es:'Seleccione la persona que tendrá una relación con'},
+  noPersonFound:{en:'No person found to relate.',pt:'Nenhuma pessoa encontrada para relacionar.',es:'No se encontró ninguna persona para relacionar.'},
+  photosSub:{en:'Edit the year below each image. The photo with the <strong>newest year</strong> appears as the main photo on the card.',pt:'Edite o ano diretamente abaixo de cada imagem. A foto com o <strong>ano mais recente</strong> é exibida como principal no cartão.',es:'Edite el año debajo de cada imagen. La foto con el <strong>año más reciente</strong> se muestra como principal en la tarjeta.'},
+  photoMain:{en:'main',pt:'principal',es:'principal'},
+  addPhoto:{en:'Add photo',pt:'Adicionar foto',es:'Añadir foto'},
+  year:{en:'Year',pt:'Ano',es:'Año'},
+  exportTree:{en:'Export Tree',pt:'Exportar Árvore',es:'Exportar Árbol'},
+  exportSub:{en:'Choose the export format.',pt:'Escolha o formato de exportação.',es:'Elija el formato de exportación.'},
+  pngTitle:{en:'PNG Image',pt:'Imagem PNG',es:'Imagen PNG'},
+  pngSub:{en:'Static snapshot of the tree as an image',pt:'Captura estática da árvore como imagem',es:'Captura estática del árbol como imagen'},
+  htmlTitle:{en:'Interactive HTML',pt:'HTML Interativo',es:'HTML Interactivo'},
+  htmlSub:{en:'Browsable page with zoom, pan and hover details',pt:'Página navegável com zoom, pan e detalhes ao passar o mouse',es:'Página navegable con zoom, desplazamiento y detalles al pasar el cursor'},
+  edgeBadgeTitle:{en:'Click to remove',pt:'Clique para remover',es:'Haga clic para quitar'},
+  datesAndPlaces:{en:'Dates & Places',pt:'Datas & Locais',es:'Fechas y Lugares'},
+  bornIn:{en:'b. ',pt:'nasc. ',es:'nac. '},
+  defaultFileName:{en:'family_tree',pt:'arvore_genealogica',es:'arbol_genealogico'},
+  relFather:{en:'Father',pt:'Pai',es:'Padre'},
+  relMother:{en:'Mother',pt:'Mãe',es:'Madre'},
+  relSon:{en:'Son',pt:'Filho',es:'Hijo'},
+  relDaughter:{en:'Daughter',pt:'Filha',es:'Hija'},
+  relChild:{en:'Child',pt:'Filho(a)',es:'Hijo(a)'},
+  relParent:{en:'Parent',pt:'Genitor(a)',es:'Progenitor(a)'},
+  relSpouse:{en:'Spouse',pt:'Cônjuge',es:'Cónyuge'},
+  relExSpouse:{en:'Ex-spouse',pt:'Ex-cônjuge',es:'Ex-cónyuge'},
+  relPartner:{en:'Partner',pt:'Namorado(a)',es:'Pareja'},
+  relFiance:{en:'Fiancé(e)',pt:'Noivo(a)',es:'Prometido(a)'},
+  relStepChild:{en:'Stepchild',pt:'Enteado(a)',es:'Hijastro(a)'},
+  relStepmother:{en:'Stepmother',pt:'Madrasta',es:'Madrastra'},
+  relStepfather:{en:'Stepfather',pt:'Padrasto',es:'Padrastro'},
+  relGuardian:{en:'Guardian',pt:'Responsável',es:'Tutor(a)'},
+  relOther:{en:'Other',pt:'Outro',es:'Otro'},
+  descIsRel:{en:'{from} is {rel} of {to}',pt:'{from} é {rel} de {to}',es:'{from} es {rel} de {to}'},
+  descSpouses:{en:'{a} and {b} are spouses',pt:'{a} e {b} são cônjuges',es:'{a} y {b} son cónyuges'},
+  descExSpouses:{en:'{a} and {b} are ex-spouses',pt:'{a} e {b} são ex-cônjuges',es:'{a} y {b} son excónyuges'},
+  descWereSpouses:{en:'{a} and {b} were spouses',pt:'{a} e {b} foram cônjuges',es:'{a} y {b} fueron cónyuges'},
+  descPartners:{en:'{a} and {b} are partners',pt:'{a} e {b} namoram',es:'{a} y {b} son pareja'},
+  descFiances:{en:'{a} and {b} are engaged',pt:'{a} e {b} são noivos',es:'{a} y {b} están comprometidos'},
+};
+
+const LANG_STORAGE='genea.lang';
+const HTML_LANG={en:'en',pt:'pt-BR',es:'es'};
+const LANG_CODE={en:'EN',pt:'PT',es:'ES'};
+let lang='en';
+
+function t(key,vars){
+  const entry=I18N[key];
+  let s=entry?(entry[lang]!==undefined?entry[lang]:entry.en):key;
+  if(vars)Object.keys(vars).forEach(k=>{s=s.split('{'+k+'}').join(vars[k]);});
+  return s;
+}
+
+const REL_I18N={pai:'relFather',mae:'relMother',filho:'relSon',filha:'relDaughter',conjuge:'relSpouse',exConjuge:'relExSpouse',namorado:'relPartner',noivo:'relFiance',enteado:'relStepChild',outro:'relOther'};
+function relLabel(key){return t(REL_I18N[key]||'relOther');}
+
+function detectLang(){
+  const q=new URLSearchParams(location.search).get('lang');
+  if(q&&LANG_CODE[q])return q;
+  try{const saved=localStorage.getItem(LANG_STORAGE);if(saved&&LANG_CODE[saved])return saved;}catch{}
+  const nav=String(navigator.language||'en').toLowerCase();
+  if(nav.startsWith('pt'))return 'pt';
+  if(nav.startsWith('es'))return 'es';
+  return 'en';
+}
+
+function applyLang(){
+  document.documentElement.lang=HTML_LANG[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.setAttribute('placeholder',t(el.getAttribute('data-i18n-ph')));});
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{el.setAttribute('title',t(el.getAttribute('data-i18n-title')));});
+  const psub=document.getElementById('photosModalSub');if(psub)psub.innerHTML=t('photosSub');
+  document.querySelectorAll('.lang-opt').forEach(b=>b.classList.toggle('active',b.getAttribute('data-lang')===lang));
+  const code=document.getElementById('langCode');if(code)code.textContent=LANG_CODE[lang];
+  document.title=t('pageTitle');
+}
+
+function setDefaultFamilyName(){
+  const el=document.getElementById('projectName');if(!el)return;
+  const names=Object.keys(I18N.defaultFamilyName).map(k=>I18N.defaultFamilyName[k]);
+  if(!el.value||names.includes(el.value))el.value=t('defaultFamilyName');
+  updateFamilyTitle();
+}
+
+function toggleLangMenu(e){
+  if(e)e.stopPropagation();
+  const m=document.getElementById('langMenu');if(!m)return;
+  m.style.display=m.style.display==='none'?'block':'none';
+}
+function setLang(l){
+  if(!LANG_CODE[l])return;
+  lang=l;
+  try{localStorage.setItem(LANG_STORAGE,l);}catch{}
+  applyLang();setDefaultFamilyName();renderAll();
+  const m=document.getElementById('langMenu');if(m)m.style.display='none';
+}
+document.addEventListener('click',e=>{
+  const wrap=document.querySelector('.lang-wrap'),menu=document.getElementById('langMenu');
+  if(wrap&&menu&&!wrap.contains(e.target))menu.style.display='none';
+});
 
 // ══════════════════════════════════════════════════════
 // RELATION TYPES — SVG icons, no emojis
@@ -546,17 +752,19 @@ const REL_SVG = {
   outro:    `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12a4 4 0 0 0 4 0l2-2a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M12 8a4 4 0 0 0-4 0L6 10a4 4 0 0 0 5.66 5.66l1-1"/></svg>`,
 };
 
+// Data keys stay as they are (they live inside saved .genea.json files).
+// The visible label comes from I18N through relLabel(key).
 const REL={
-  pai:       {label:'Pai',        color:'#4a7fa5',parentOf:true,  genders:['M','O','']},
-  mae:       {label:'Mãe',        color:'#a56b8a',parentOf:true,  genders:['F','O','']},
-  filho:     {label:'Filho',      color:'#5a9e7a',childOf:true,   genders:['M','O','']},
-  filha:     {label:'Filha',      color:'#9b8ecf',childOf:true,   genders:['F','O','']},
-  conjuge:   {label:'Cônjuge',    color:'#c8a96e',spouse:true,    genders:['M','F','O','']},
-  exConjuge: {label:'Ex-cônjuge', color:'#8a6e5a',exSpouse:true,  genders:['M','F','O','']},
-  namorado:  {label:'Namorado(a)',color:'#d47a7a',partner:true,   genders:['M','F','O','']},
-  noivo:     {label:'Noivo(a)',   color:'#b07ab0',partner:true,   genders:['M','F','O','']},
-  enteado:   {label:'Enteado(a)', color:'#6a9a8a',stepChild:true, genders:['M','F','O','']},
-  outro:     {label:'Outro',      color:'#7a7878',               genders:['M','F','O','']},
+  pai:       {color:'#4a7fa5',parentOf:true,  genders:['M','O','']},
+  mae:       {color:'#a56b8a',parentOf:true,  genders:['F','O','']},
+  filho:     {color:'#5a9e7a',childOf:true,   genders:['M','O','']},
+  filha:     {color:'#9b8ecf',childOf:true,   genders:['F','O','']},
+  conjuge:   {color:'#c8a96e',spouse:true,    genders:['M','F','O','']},
+  exConjuge: {color:'#8a6e5a',exSpouse:true,  genders:['M','F','O','']},
+  namorado:  {color:'#d47a7a',partner:true,   genders:['M','F','O','']},
+  noivo:     {color:'#b07ab0',partner:true,   genders:['M','F','O','']},
+  enteado:   {color:'#6a9a8a',stepChild:true, genders:['M','F','O','']},
+  outro:     {color:'#7a7878',               genders:['M','F','O','']},
 };
 
 // Determine gender-visible relation types based on the "from" person's gender
@@ -646,37 +854,31 @@ function setModalColor(color){const hidden=document.getElementById('addColor');i
 function clearModalColor(){const hidden=document.getElementById('addColor');if(hidden)hidden.value='';updateColorPickerUI('addColor');}
 function setPersonCardColor(id,color){updatePerson(id,'color',normalizeColorValue(color));}
 function clearPersonCardColor(id){updatePerson(id,'color','');}
-function childRelationLabel(person){return person?.gender==='F'?'Filha':person?.gender==='M'?'Filho':'Filho(a)';}
+function childRelationLabel(person){return person?.gender==='F'?t('relDaughter'):person?.gender==='M'?t('relSon'):t('relChild');}
 function childRelationKey(person){return person?.gender==='F'?'filha':person?.gender==='M'?'filho':'outro';}
-function parentRelationLabel(person){return person?.gender==='F'?'Mãe':person?.gender==='M'?'Pai':'Genitor(a)';}
+function parentRelationLabel(person){return person?.gender==='F'?t('relMother'):person?.gender==='M'?t('relFather'):t('relParent');}
 function parentRelationKey(person){return person?.gender==='F'?'mae':person?.gender==='M'?'pai':'outro';}
-function stepParentRelationLabel(person){return person?.gender==='F'?'Madrasta':person?.gender==='M'?'Padrasto':'Responsável';}
+function stepParentRelationLabel(person){return person?.gender==='F'?t('relStepmother'):person?.gender==='M'?t('relStepfather'):t('relGuardian');}
 function relationMetaForViewer(edge,viewerId){
-  const from=getPerson(edge.from),to=getPerson(edge.to);
-  let key=edge.type,label=REL[edge.type]?.label||REL.outro.label;
+  const to=getPerson(edge.to);
+  let key=edge.type,label=relLabel(key);
   if(viewerId===edge.from){
     if(edge.type==='pai'||edge.type==='mae'){key=childRelationKey(to);label=childRelationLabel(to);}
     else if(edge.type==='filho'||edge.type==='filha'){key=parentRelationKey(to);label=parentRelationLabel(to);}
     else if(edge.type==='enteado'){key='outro';label=stepParentRelationLabel(to);}
-  }else if(viewerId===edge.to){
-    if(edge.type==='pai'){key='pai';label='Pai';}
-    else if(edge.type==='mae'){key='mae';label='Mãe';}
-    else if(edge.type==='filho'){key='filho';label='Filho';}
-    else if(edge.type==='filha'){key='filha';label='Filha';}
-    else if(edge.type==='enteado'){key='enteado';label='Enteado(a)';}
   }
   return{key,label,color:REL[key]?.color||REL[edge.type]?.color||REL.outro.color,icon:REL_SVG[key]||REL_SVG[edge.type]||REL_SVG.outro};
 }
 function describeEdge(edge){
-  const cfg=REL[edge.type]||REL.outro;
   const from=getPerson(edge.from),to=getPerson(edge.to);
-  if(edge.type==='pai'||edge.type==='mae')return`${from?.name||'?'} é ${cfg.label.toLowerCase()} de ${to?.name||'?'}`;
-  if(edge.type==='filho'||edge.type==='filha'||edge.type==='enteado')return`${from?.name||'?'} é ${cfg.label.toLowerCase()} de ${to?.name||'?'}`;
-  if(edge.type==='conjuge')return`${from?.name||'?'} e ${to?.name||'?'} são cônjuges`;
-  if(edge.type==='exConjuge')return`${from?.name||'?'} e ${to?.name||'?'} são ex-cônjuges`;
-  if(edge.type==='namorado')return`${from?.name||'?'} e ${to?.name||'?'} namoram`;
-  if(edge.type==='noivo')return`${from?.name||'?'} e ${to?.name||'?'} são noivos`;
-  return`${from?.name||'?'} ↔ ${to?.name||'?'}`;
+  const a=from?.name||'?',b=to?.name||'?';
+  if(edge.type==='pai'||edge.type==='mae'||edge.type==='filho'||edge.type==='filha'||edge.type==='enteado')
+    return t('descIsRel',{from:a,rel:relLabel(edge.type).toLowerCase(),to:b});
+  if(edge.type==='conjuge')return t('descSpouses',{a,b});
+  if(edge.type==='exConjuge')return t('descExSpouses',{a,b});
+  if(edge.type==='namorado')return t('descPartners',{a,b});
+  if(edge.type==='noivo')return t('descFiances',{a,b});
+  return`${a} ↔ ${b}`;
 }
 function isSpotFree(x,y,ignoreId=null){
   return !people.some(p=>p.id!==ignoreId&&x<p.x+NODE_W+24&&x+NODE_W+24>p.x&&y<p.y+NODE_H+24&&y+NODE_H+24>p.y);
@@ -740,7 +942,7 @@ function setTool(t){
 function openAddPerson(id=null){
   editingPersonId=id;
   const p=id?getPerson(id):null;
-  document.getElementById('modalPersonTitle').textContent=p?'Editar Pessoa':'Nova Pessoa';
+  document.getElementById('modalPersonTitle').textContent=p?t('editPerson'):t('newPerson');
   document.getElementById('addName').value=p?p.name:'';
   document.getElementById('addGender').value=p?(p.gender||''):'';
   setDateInputs('addBirth',p?(p.birth||''):'');
@@ -789,13 +991,13 @@ function savePerson(){
 
 function deletePerson(id){
   const p=getPerson(id);if(!p)return;
-  openConfirmModal('Remover pessoa',`Deseja remover <strong>${escHtml(p.name)}</strong> e todas as suas relações?`,()=>{
+  openConfirmModal(t('removePersonTitle'),t('removePersonMsg',{name:escHtml(p.name)}),()=>{
     people=people.filter(person=>person.id!==id);
     edges=edges.filter(edge=>edge.from!==id&&edge.to!==id);
     if(selectedId===id)selectedId=null;
     markUnsaved();
     renderAll();
-  },'Remover');
+  },t('remove'));
 }
 
 function selectPerson(id){
@@ -820,14 +1022,14 @@ function renderPhotosModal(){
     const card=document.createElement('div');card.className='photo-modal-card';
     card.innerHTML=`<div class="photo-modal-tile${i===0?' main':''}">
       <img src="${ph.data}">
-      ${i===0?'<div class="photo-modal-main-badge">principal</div>':''}
+      ${i===0?`<div class="photo-modal-main-badge">${t('photoMain')}</div>`:''}
       <button class="photo-modal-del" onclick="deletePhoto('${photosModalPersonId}','${ph.id}')">✕</button>
     </div>
-    <input class="modal-input photo-year-input" type="text" inputmode="numeric" maxlength="4" placeholder="Ano" value="${escHtml(ph.year||'')}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" onchange="updatePhotoYear('${photosModalPersonId}','${ph.id}',this.value)">`;
+    <input class="modal-input photo-year-input" type="text" inputmode="numeric" maxlength="4" placeholder="${t('year')}" value="${escHtml(ph.year||'')}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)" onchange="updatePhotoYear('${photosModalPersonId}','${ph.id}',this.value)">`;
     grid.appendChild(card);
   });
   const add=document.createElement('div');add.className='photo-modal-add';
-  add.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Adicionar foto</span>`;
+  add.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>${t('addPhoto')}</span>`;
   add.onclick=()=>document.getElementById('photoFileInput').click();
   grid.appendChild(add);
 }
@@ -880,7 +1082,7 @@ function openConnectModal(from,to){
   grid.innerHTML=allowed.map(([key,cfg])=>`
     <button class="rel-type-btn" id="rtbtn-${key}" onclick="selectRelType('${key}')">
       ${REL_SVG[key]||''}
-      <span>${cfg.label}</span>
+      <span>${relLabel(key)}</span>
     </button>`).join('');
   document.getElementById('modalConnect').style.display='flex';
 }
@@ -894,12 +1096,11 @@ function selectRelType(type){
   const fn=people.find(x=>x.id===pc?.from)?.name||'?';
   const tn=people.find(x=>x.id===pc?.to)?.name||'?';
   let hint='';
-  if(cfg?.parentOf)   hint=`${fn} é ${cfg.label.toLowerCase()} de ${tn}`;
-  else if(cfg?.childOf||cfg?.stepChild)hint=`${fn} é ${cfg.label.toLowerCase()} de ${tn}`;
-  else if(cfg?.spouse) hint=`${fn} e ${tn} são cônjuges`;
-  else if(cfg?.exSpouse)hint=`${fn} e ${tn} foram cônjuges`;
-  else if(cfg?.partner)hint=`${fn} e ${tn} são ${cfg.label.toLowerCase()}s`;
-  else hint=`${fn} → ${tn} (${cfg?.label||''})`;
+  if(cfg?.parentOf||cfg?.childOf||cfg?.stepChild)hint=t('descIsRel',{from:fn,rel:relLabel(type).toLowerCase(),to:tn});
+  else if(cfg?.spouse) hint=t('descSpouses',{a:fn,b:tn});
+  else if(cfg?.exSpouse)hint=t('descWereSpouses',{a:fn,b:tn});
+  else if(cfg?.partner)hint=t('descPartners',{a:fn,b:tn});
+  else hint=`${fn} → ${tn} (${relLabel(type)})`;
   document.getElementById('connectHint').textContent=hint;
 }
 
@@ -943,7 +1144,7 @@ function renderRelationPersonList(){
       <div class="person-avatar" style="background:${getAvatarBg(p)};color:${getNodeTextColor(p)}">${mainPhoto?`<img src="${mainPhoto.data}">`:escHtml(initials)}</div>
       <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(p.name)}</span>
     </div>`;
-  }).join(''):'<div class="modal-note">Nenhuma pessoa encontrada para relacionar.</div>';
+  }).join(''):`<div class="modal-note">${t('noPersonFound')}</div>`;
 }
 function confirmRelationPersonSelection(){
   if(!relationPickerSourceId||!relationPickerSelectedId)return;
@@ -952,7 +1153,8 @@ function confirmRelationPersonSelection(){
   relationPickerSourceId=null;relationPickerSelectedId=null;
   openConnectModal(from,to);
 }
-function openConfirmModal(title,message,onConfirm,confirmLabel='Confirmar'){
+function openConfirmModal(title,message,onConfirm,confirmLabel=null){
+  if(confirmLabel===null)confirmLabel=t('confirm');
   confirmActionCallback=onConfirm;
   document.getElementById('confirmTitle').textContent=title;
   document.getElementById('confirmMessage').innerHTML=message;
@@ -1006,11 +1208,11 @@ function onNodeMD(e,id){
 function onNodeRightClick(e,id){
   e.preventDefault();e.stopPropagation();selectPerson(id);
   showCtxMenu(e.clientX,e.clientY,[
-    {label:'Editar',      icon:'edit',  action:()=>openAddPerson(id)},
-    {label:'Fotos',       icon:'photo', action:()=>openPhotosModal(id)},
-    {label:'Conectar',    icon:'link',  action:()=>{setTool('connect');connectingFrom=id;createConnectingLine();}},
+    {label:t('edit'),      icon:'edit',  action:()=>openAddPerson(id)},
+    {label:t('photosWord'),icon:'photo', action:()=>openPhotosModal(id)},
+    {label:t('connect'),   icon:'link',  action:()=>{setTool('connect');connectingFrom=id;createConnectingLine();}},
     {sep:true},
-    {label:'Remover',     icon:'trash', action:()=>deletePerson(id),danger:true},
+    {label:t('remove'),    icon:'trash', action:()=>deletePerson(id),danger:true},
   ]);
 }
 function onPortMD(e,id){
@@ -1054,7 +1256,7 @@ function renderNodes(){
     const dates=[p.birth?`*${formatDateDisplay(p.birth)}`:'',p.death?`†${formatDateDisplay(p.death)}`:''].filter(Boolean).join('  ');
     const mainPhoto=getMainPhoto(p);
     const photoCount=(p.photos||[]).length;
-    const locLine=p.residence||(p.birthPlace?`nasc. ${p.birthPlace}`:'');
+    const locLine=p.residence||(p.birthPlace?t('bornIn')+p.birthPlace:'');
     const genderIcon=getGenderIcon(p.gender);
     div.innerHTML=`
       <div class="node-card">
@@ -1106,10 +1308,10 @@ function renderEdges(){
     const cfg=REL[edge.type]||REL.outro;
     const fr=nc(edge.from),to=nc(edge.to);
     const mx=(fr.x+to.x)/2;
-    const t=REL[edge.type];
-    const useArrow=t&&(t.parentOf||t.childOf||t.stepChild);
-    const isDashed=t&&(t.exSpouse||t.stepChild);
-    const isDoubleDash=t&&(t.partner);
+    const relCfg=REL[edge.type];
+    const useArrow=relCfg&&(relCfg.parentOf||relCfg.childOf||relCfg.stepChild);
+    const isDashed=relCfg&&(relCfg.exSpouse||relCfg.stepChild);
+    const isDoubleDash=relCfg&&(relCfg.partner);
 
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d',`M${fr.x},${fr.y} C${mx},${fr.y} ${mx},${to.y} ${to.x},${to.y}`);
@@ -1133,7 +1335,7 @@ function renderEdges(){
     else{badgeLabel=`${metaFrom.label}<br>${metaTo.label}`;}
     fo.innerHTML=`<div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;justify-content:center;align-items:center;height:100%">
       <span class="edge-badge" style="border-color:${cfg.color}44;color:${cfg.color};"
-        onclick="edgeLabelClick('${edge.id}')" title="Clique para remover">${badgeLabel}</span>
+        onclick="edgeLabelClick('${edge.id}')" title="${t('edgeBadgeTitle')}">${badgeLabel}</span>
     </div>`;
     svg.appendChild(fo);
   });
@@ -1143,7 +1345,7 @@ function edgeLabelClick(id){
   const e=edges.find(x=>x.id===id);if(!e)return;
   const cfg=REL[e.type]||REL.outro;
   const fr=people.find(p=>p.id===e.from),to=people.find(p=>p.id===e.to);
-  if(confirm(`Remover "${cfg.label}" de ${fr?.name||'?'} com ${to?.name||'?'}?`))deleteEdge(id);
+  if(confirm(t('removeEdgeMsg',{rel:relLabel(e.type),from:fr?.name||'?',to:to?.name||'?'})))deleteEdge(id);
 }
 
 // ══════════════════════════════════════════════════════
@@ -1160,73 +1362,73 @@ function renderProps(){
   propsDiv.innerHTML=`
     <div style="height:5px;background:${getNodeStripe(p)}"></div>
     <div class="prop-section">
-      <div class="prop-title">Identidade</div>
-      <div class="prop-row"><span class="prop-label">Nome</span>
+      <div class="prop-title">${t('identity')}</div>
+      <div class="prop-row"><span class="prop-label">${t('name')}</span>
         <input class="prop-input" value="${escHtml(p.name)}" onchange="updatePerson('${p.id}','name',this.value)"></div>
-      <div class="prop-row"><span class="prop-label">Sexo</span>
+      <div class="prop-row"><span class="prop-label">${t('gender')}</span>
         <select class="prop-select" onchange="updatePerson('${p.id}','gender',this.value)">
-          <option value="" ${!p.gender?'selected':''}>Não informado</option>
-          <option value="M" ${p.gender==='M'?'selected':''}>Masculino</option>
-          <option value="F" ${p.gender==='F'?'selected':''}>Feminino</option>
-          <option value="O" ${p.gender==='O'?'selected':''}>Outro</option>
+          <option value="" ${!p.gender?'selected':''}>${t('genderUnset')}</option>
+          <option value="M" ${p.gender==='M'?'selected':''}>${t('male')}</option>
+          <option value="F" ${p.gender==='F'?'selected':''}>${t('female')}</option>
+          <option value="O" ${p.gender==='O'?'selected':''}>${t('otherGender')}</option>
         </select></div>
-      <div class="prop-row"><span class="prop-label">Cor</span>
+      <div class="prop-row"><span class="prop-label">${t('color')}</span>
         <div class="color-field">
           <input class="prop-input color-picker ${!p.color?'empty':''}" type="color" id="propColorPicker" value="${p.color||'#c8a96e'}" onchange="setPersonCardColor('${p.id}',this.value)">
-          <button class="prop-btn icon-only" type="button" onclick="clearPersonCardColor('${p.id}')" title="Remover cor">∅</button>
+          <button class="prop-btn icon-only" type="button" onclick="clearPersonCardColor('${p.id}')" title="${t('removeColor')}">∅</button>
         </div></div>
     </div>
 
     <div class="prop-section">
       <div class="prop-title" style="display:flex;align-items:center;justify-content:space-between">
-        <span>Fotos (${sortedPhotos.length})</span>
-        <button class="prop-btn" style="padding:2px 8px;font-size:10px" onclick="openPhotosModal('${p.id}')">Gerenciar</button>
+        <span>${t('photosCount',{n:sortedPhotos.length})}</span>
+        <button class="prop-btn" style="padding:2px 8px;font-size:10px" onclick="openPhotosModal('${p.id}')">${t('manage')}</button>
       </div>
       <div class="photos-grid">${
         sortedPhotos.slice(0,5).map((ph,i)=>`
           <div class="photo-thumb${i===0?' main-photo':''}" onclick="openPhotosModal('${p.id}')">
             <img src="${ph.data}">
-            <div class="photo-thumb-year">${escHtml(ph.year||'s/ano')}</div>
+            <div class="photo-thumb-year">${escHtml(ph.year||t('yearShort'))}</div>
             <button class="photo-thumb-del" onclick="event.stopPropagation();deletePhoto('${p.id}','${ph.id}')">✕</button>
           </div>`).join('')
       }<div class="photo-add-tile" onclick="openPhotosModal('${p.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span style="font-size:9px">${sortedPhotos.length>5?'Ver +':'Adicionar'}</span>
+        <span style="font-size:9px">${sortedPhotos.length>5?t('viewMore'):t('add')}</span>
       </div></div>
-      ${sortedPhotos.length>0?`<div style="font-size:10px;color:var(--text3)">Principal: ${escHtml(sortedPhotos[0].year||'ano desconhecido')}</div>`:''}
+      ${sortedPhotos.length>0?`<div style="font-size:10px;color:var(--text3)">${escHtml(t('mainPhoto',{v:sortedPhotos[0].year||t('unknownYear')}))}</div>`:''}
     </div>
 
     <div class="prop-section">
-      <div class="prop-title">Nascimento</div>
-      <div class="prop-row align-top"><span class="prop-label">Data</span>
+      <div class="prop-title">${t('birth')}</div>
+      <div class="prop-row align-top"><span class="prop-label">${t('date')}</span>
         <div class="date-field">
           <input class="prop-input" type="date" id="propBirthDate" value="${isFullDate(p.birth)?p.birth:''}" onchange="onDateInputChange('propBirth');updatePerson('${p.id}','birth',getDateInputValue('propBirth'))">
-          <input class="prop-input year-input" type="text" id="propBirthYear" inputmode="numeric" maxlength="4" placeholder="ou ano" value="${isYearOnlyDate(p.birth)?p.birth:''}" oninput="onYearInputChange(this,'propBirth')" onchange="updatePerson('${p.id}','birth',getDateInputValue('propBirth'))">
+          <input class="prop-input year-input" type="text" id="propBirthYear" inputmode="numeric" maxlength="4" placeholder="${t('yearPh')}" value="${isYearOnlyDate(p.birth)?p.birth:''}" oninput="onYearInputChange(this,'propBirth')" onchange="updatePerson('${p.id}','birth',getDateInputValue('propBirth'))">
         </div></div>
-      <div class="prop-row"><span class="prop-label">Local</span>
-        <input class="prop-input" value="${escHtml(p.birthPlace||'')}" placeholder="Cidade, País" onchange="updatePerson('${p.id}','birthPlace',this.value)"></div>
+      <div class="prop-row"><span class="prop-label">${t('place')}</span>
+        <input class="prop-input" value="${escHtml(p.birthPlace||'')}" placeholder="${t('placePh')}" onchange="updatePerson('${p.id}','birthPlace',this.value)"></div>
     </div>
 
     <div class="prop-section">
-      <div class="prop-title">Falecimento</div>
-      <div class="prop-row align-top"><span class="prop-label">Data</span>
+      <div class="prop-title">${t('death')}</div>
+      <div class="prop-row align-top"><span class="prop-label">${t('date')}</span>
         <div class="date-field">
           <input class="prop-input" type="date" id="propDeathDate" value="${isFullDate(p.death)?p.death:''}" onchange="onDateInputChange('propDeath');updatePerson('${p.id}','death',getDateInputValue('propDeath'))">
-          <input class="prop-input year-input" type="text" id="propDeathYear" inputmode="numeric" maxlength="4" placeholder="ou ano" value="${isYearOnlyDate(p.death)?p.death:''}" oninput="onYearInputChange(this,'propDeath')" onchange="updatePerson('${p.id}','death',getDateInputValue('propDeath'))">
+          <input class="prop-input year-input" type="text" id="propDeathYear" inputmode="numeric" maxlength="4" placeholder="${t('yearPh')}" value="${isYearOnlyDate(p.death)?p.death:''}" oninput="onYearInputChange(this,'propDeath')" onchange="updatePerson('${p.id}','death',getDateInputValue('propDeath'))">
         </div></div>
-      <div class="prop-row"><span class="prop-label">Local</span>
-        <input class="prop-input" value="${escHtml(p.deathPlace||'')}" placeholder="Cidade, País" onchange="updatePerson('${p.id}','deathPlace',this.value)"></div>
+      <div class="prop-row"><span class="prop-label">${t('place')}</span>
+        <input class="prop-input" value="${escHtml(p.deathPlace||'')}" placeholder="${t('placePh')}" onchange="updatePerson('${p.id}','deathPlace',this.value)"></div>
     </div>
 
     <div class="prop-section">
-      <div class="prop-title">Residência Atual</div>
-      <div class="prop-row"><span class="prop-label">Local</span>
-        <input class="prop-input" value="${escHtml(p.residence||'')}" placeholder="Cidade, País" onchange="updatePerson('${p.id}','residence',this.value)"></div>
+      <div class="prop-title">${t('currentResidence')}</div>
+      <div class="prop-row"><span class="prop-label">${t('place')}</span>
+        <input class="prop-input" value="${escHtml(p.residence||'')}" placeholder="${t('placePh')}" onchange="updatePerson('${p.id}','residence',this.value)"></div>
     </div>
 
     <div class="prop-section">
-      <div class="prop-title">Relações (${myEdges.length})</div>
-      ${myEdges.length===0?'<div style="font-size:11px;color:var(--text3);margin-bottom:8px">Nenhuma conexão ainda.</div>':''}
+      <div class="prop-title">${t('relationsCount',{n:myEdges.length})}</div>
+      ${myEdges.length===0?`<div style="font-size:11px;color:var(--text3);margin-bottom:8px">${t('noConnectionsYet')}</div>`:''}
       ${myEdges.map(e=>{
         const other=e.from===p.id?getPerson(e.to):getPerson(e.from);
         const meta=relationMetaForViewer(e,p.id);
@@ -1237,16 +1439,16 @@ function renderProps(){
           <button class="prop-btn danger" style="padding:2px 6px;font-size:10px;flex-shrink:0" onclick="deleteEdge('${e.id}')">✕</button>
         </div>`;
       }).join('')}
-      <button class="prop-btn" style="width:100%;margin-top:4px" onclick="openRelationPersonModal('${p.id}')">+ Adicionar relação</button>
+      <button class="prop-btn" style="width:100%;margin-top:4px" onclick="openRelationPersonModal('${p.id}')">${t('addRelation')}</button>
     </div>
 
     <div class="prop-section">
-      <div class="prop-title">Biografia</div>
-      <textarea class="prop-textarea" onchange="updatePerson('${p.id}','bio',this.value)" placeholder="Escreva uma biografia, fatos relevantes, ocupação…">${escHtml(p.bio||p.notes||'')}</textarea>
+      <div class="prop-title">${t('biography')}</div>
+      <textarea class="prop-textarea" onchange="updatePerson('${p.id}','bio',this.value)" placeholder="${t('bioPh')}">${escHtml(p.bio||p.notes||'')}</textarea>
     </div>
 
     <div class="prop-section">
-      <button class="prop-btn danger" style="width:100%" onclick="deletePerson('${p.id}')">Remover pessoa</button>
+      <button class="prop-btn danger" style="width:100%" onclick="deletePerson('${p.id}')">${t('removePerson')}</button>
     </div>`;
   document.getElementById('propColorPicker')?.classList.toggle('empty',!p.color);
 }
@@ -1280,7 +1482,7 @@ function renderPeopleList(){
         ${mainPhoto?`<img src="${mainPhoto.data}">`:initials}
       </div>
       <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(p.name)}</span>
-      ${p.death?'<span style="font-size:9px;color:var(--text3)" title="Falecido">†</span>':''}
+      ${p.death?`<span style="font-size:9px;color:var(--text3)" title="${t('died')}">†</span>`:''}
       <button class="p-del" onclick="event.stopPropagation();deletePerson('${p.id}')">✕</button>`;
     div.addEventListener('click',()=>{selectPerson(p.id);focusNode(p.id);});
     list.appendChild(div);
@@ -1316,7 +1518,7 @@ function renderRelationsSidebar(){
   if(tl)tl.innerHTML=Object.entries(REL).map(([k,v])=>`
     <div class="rel-tile">
       <div style="width:16px;height:16px;flex-shrink:0;color:${v.color}">${REL_SVG[k]||''}</div>
-      <span>${v.label}</span>
+      <span>${relLabel(k)}</span>
       <span style="margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3)">${typeCounts[k]||0}</span>
     </div>`).join('');
   const el=document.getElementById('edgesList');
@@ -1327,7 +1529,7 @@ function renderRelationsSidebar(){
       <span style="flex:1;line-height:1.45">${escHtml(describeEdge(e))}</span>
       <button class="p-del" style="opacity:1" onclick="deleteEdge('${e.id}')">✕</button>
     </div>`;
-  }).join('')||'<div style="font-size:11px;color:var(--text3)">Nenhuma conexão.</div>';
+  }).join('')||`<div style="font-size:11px;color:var(--text3)">${t('noConnections')}</div>`;
 }
 
 // ══════════════════════════════════════════════════════
@@ -1430,8 +1632,8 @@ function toggleSidebar(panel){
 // STATS / CTX MENU / MODAL / SAVE / LOAD
 // ══════════════════════════════════════════════════════
 function updateStats(){
-  document.getElementById('statPeople').textContent=people.length+' pessoa'+(people.length!==1?'s':'');
-  document.getElementById('statEdges').textContent=edges.length+' relação'+(edges.length!==1?'s':'');
+  document.getElementById('statPeople').textContent=people.length===1?t('personOne'):t('personMany',{n:people.length});
+  document.getElementById('statEdges').textContent=edges.length===1?t('relationOne'):t('relationMany',{n:edges.length});
 }
 
 function showCtxMenu(x,y,items){
@@ -1467,7 +1669,7 @@ function saveProject(){
     notes:document.getElementById('projectNotes').value};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=(document.getElementById('projectName').value||'arvore_genealogica').replace(/\s+/g,'_')+'.genea.json';
+  a.download=(document.getElementById('projectName').value||t('defaultFileName')).replace(/\s+/g,'_')+'.genea.json';
   a.click();markSaved();
 }
 function openExportModal(){document.getElementById('modalExport').style.display='flex';}
@@ -1475,7 +1677,7 @@ function openExportModal(){document.getElementById('modalExport').style.display=
 // ── EXPORT IMAGE (PNG via canvas) ──────────────────────────────
 async function exportImage(){
   closeModal('modalExport');
-  if(!people.length){alert('Adicione pessoas antes de exportar.');return;}
+  if(!people.length){alert(t('noPeopleExport'));return;}
 
   const PAD=60;
   const minX=Math.min(...people.map(p=>p.x))-PAD;
@@ -1495,7 +1697,7 @@ async function exportImage(){
   ctx.fillStyle='#1a1c24';
   for(let x=0;x<CW;x+=28)for(let y=0;y<CH;y+=28){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}
 
-  const famName=document.getElementById('projectName').value||'Família';
+  const famName=document.getElementById('projectName').value||t('defaultFamilyName');
   ctx.font=`900 italic 42px Fraunces, serif`;
   ctx.fillStyle='rgba(200,169,110,0.45)';
   ctx.textAlign='center';
@@ -1512,9 +1714,9 @@ async function exportImage(){
     const mx=(fx+tx)/2;
     ctx.beginPath();ctx.moveTo(fx,fy);ctx.bezierCurveTo(mx,fy,mx,ty,tx,ty);
     ctx.strokeStyle=cfg.color+'bb';ctx.lineWidth=1.8;
-    const t=REL[edge.type];
-    if(t&&(t.exSpouse||t.stepChild))ctx.setLineDash([7,4]);
-    else if(t&&t.partner)ctx.setLineDash([3,3]);
+    const relCfg=REL[edge.type];
+    if(relCfg&&(relCfg.exSpouse||relCfg.stepChild))ctx.setLineDash([7,4]);
+    else if(relCfg&&relCfg.partner)ctx.setLineDash([3,3]);
     else ctx.setLineDash([]);
     ctx.stroke();ctx.setLineDash([]);
 
@@ -1565,11 +1767,11 @@ async function exportImage(){
     ctx.fillText(truncate(p.name,22),x+NODE_W/2,y+72);
     const dates=[p.birth?`*${formatDateDisplay(p.birth)}`:'',p.death?`†${formatDateDisplay(p.death)}`:''].filter(Boolean).join('  ');
     if(dates){ctx.fillStyle='#8a8778';ctx.font=`400 8.5px DM Mono, monospace`;ctx.fillText(dates,x+NODE_W/2,y+85);}
-    const loc=p.residence||(p.birthPlace?`nasc. ${p.birthPlace}`:'');
+    const loc=p.residence||(p.birthPlace?t('bornIn')+p.birthPlace:'');
     if(loc){ctx.fillStyle='#8a8778';ctx.font=`400 8px DM Sans, sans-serif`;ctx.fillText(truncate(loc,26),x+NODE_W/2,y+97);}
   }
 
-  const fname=(document.getElementById('projectName').value||'arvore_genealogica').replace(/\s+/g,'_');
+  const fname=(document.getElementById('projectName').value||t('defaultFileName')).replace(/\s+/g,'_');
   const a=document.createElement('a');a.href=cvs.toDataURL('image/png');a.download=fname+'.png';a.click();markSaved();
 }
 
@@ -1581,17 +1783,19 @@ function roundRectTop(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineT
 // ── EXPORT HTML ────────────────────────────────────────────────
 function exportHTML(){
   closeModal('modalExport');
-  if(!people.length){alert('Adicione pessoas antes de exportar.');return;}
+  if(!people.length){alert(t('noPeopleExport'));return;}
 
-  const famName=document.getElementById('projectName').value||'Família';
+  const famName=document.getElementById('projectName').value||t('defaultFamilyName');
   // Encode data safely - JSON.stringify handles all special chars
   const dataJson=JSON.stringify({people,edges,familyName:famName});
-  const relJson=JSON.stringify(Object.fromEntries(Object.entries(REL).map(([k,v])=>[k,{label:v.label,color:v.color,parentOf:!!v.parentOf,childOf:!!v.childOf,stepChild:!!v.stepChild,partner:!!v.partner,exSpouse:!!v.exSpouse,spouse:!!v.spouse}])));
+  const uiJson=JSON.stringify({birth:t('birth'),death:t('death'),residence:t('residence'),datesPlaces:t('datesAndPlaces'),photos:t('photosWord'),relations:t('relations'),biography:t('biography'),bornIn:t('bornIn'),yearShort:t('yearShort'),other:t('relOther'),sonM:t('relSon'),sonF:t('relDaughter'),sonN:t('relChild'),parentM:t('relFather'),parentF:t('relMother'),parentN:t('relParent'),stepChild:t('relStepChild'),labels:Object.fromEntries(Object.keys(REL).map(k=>[k,relLabel(k)]))});
+  const relJson=JSON.stringify(Object.fromEntries(Object.entries(REL).map(([k,v])=>[k,{color:v.color,parentOf:!!v.parentOf,childOf:!!v.childOf,stepChild:!!v.stepChild,partner:!!v.partner,exSpouse:!!v.exSpouse,spouse:!!v.spouse}])));
 
   // Build the JS for the exported page (plain string concatenation, no template literals)
   const script=[
     'const DATA='+dataJson+';',
     'const REL='+relJson+';',
+    'const UI='+uiJson+';',
     'const GCOL={M:"#4a7fa5",F:"#a56b8a",O:"#7c6fa5","":"#5a5870"};',
     'const NODE_W=166,NODE_H=130,VIEW_TOP_PAD=140,VIEW_BOTTOM_PAD=60,VIEW_SIDE_PAD=90;',
     'let people=DATA.people,edges=DATA.edges;',
@@ -1742,7 +1946,7 @@ function exportHTML(){
   const famEsc=famName.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const famUp=famName.toUpperCase().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-  const html='<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n'
+  const html='<!DOCTYPE html>\n<html lang="'+HTML_LANG[lang]+'">\n<head>\n'
     +'<meta charset="UTF-8">\n'
     +'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
     +'<title>'+famEsc+'</title>\n'
@@ -1818,8 +2022,23 @@ function exportHTML(){
     +'<script>\n'+script+'\n<\/script>\n'
     +'</body>\n</html>';
 
-  const fname=(document.getElementById('projectName').value||'arvore_genealogica').replace(/\s+/g,'_');
-  const blob=new Blob([html],{type:'text/html'});
+  const finalHtml=html
+    .replace('return p&&p.gender==="F"?"Filha":p&&p.gender==="M"?"Filho":"Filho(a)";','return p&&p.gender==="F"?UI.sonF:p&&p.gender==="M"?UI.sonM:UI.sonN;')
+    .replace('return p&&p.gender==="F"?"Mae":p&&p.gender==="M"?"Pai":"Genitor(a)";','return p&&p.gender==="F"?UI.parentF:p&&p.gender==="M"?UI.parentM:UI.parentN;')
+    .replace('var key=edge.type,label=(REL[edge.type]&&REL[edge.type].label)||"Outro";','var key=edge.type,label=(UI.labels&&UI.labels[edge.type])||UI.other;')
+    .replace('    if(edge.type==="pai"){label="Pai";}\n    else if(edge.type==="mae"){label="Mae";}\n    else if(edge.type==="filho"){label="Filho";}\n    else if(edge.type==="filha"){label="Filha";}\n    else if(edge.type==="enteado"){label="Enteado(a)";}','    label=UI.labels[edge.type]||UI.other;')
+    .replace('{label:"Outro",color:"#7a7878"}','{label:UI.other,color:"#7a7878"}')
+    .replace('"nasc. "+p.birthPlace','UI.bornIn+p.birthPlace')
+    .replace('>Nascimento<','>"+UI.birth+"<')
+    .replace('>Falecimento<','>"+UI.death+"<')
+    .replace('>Resid\\u00eancia<','>"+UI.residence+"<')
+    .replace('>Datas &amp; Locais<','>"+UI.datesPlaces+"<')
+    .replace('>Fotos ("+sortedP.length','>"+UI.photos+" ("+sortedP.length')
+    .replace('>Rela\\u00e7\\u00f5es<','>"+UI.relations+"<')
+    .replace('>Biografia<','>"+UI.biography+"<')
+    .replace('ph.year||"s/ano"','ph.year||UI.yearShort');
+  const fname=(document.getElementById('projectName').value||t('defaultFileName')).replace(/\s+/g,'_');
+  const blob=new Blob([finalHtml],{type:'text/html'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname+'.html';a.click();markSaved();
 }
 
@@ -1836,12 +2055,12 @@ function openImport(){
         if(data.notes)document.getElementById('projectNotes').value=data.notes;
         [...people,...edges].forEach(x=>{const n=parseInt((x.id||'').replace(/\D/g,''));if(n>=idCounter)idCounter=n+1;});
         markSaved();renderAll();setTimeout(fitView,50);
-      }catch{alert('Arquivo inválido. Use um arquivo .json exportado pelo Genea.');}
+      }catch{alert(t('invalidFile'));}
     };reader.readAsText(file);
   };inp.click();
 }
 function clearAll(){
-  if(people.length>0&&!confirm('Limpar toda a árvore?'))return;
+  if(people.length>0&&!confirm(t('clearAllMsg')))return;
   people=[];edges=[];selectedId=null;markUnsaved();renderAll();
 }
 
@@ -1882,7 +2101,12 @@ document.getElementById('canvasStage').addEventListener('wheel',e=>{
 
 function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-function init(){normalizeProjectData();updateFamilyTitle();applyTransform();renderAll();}
+function init(){
+  lang=detectLang();
+  normalizeProjectData();
+  applyLang();setDefaultFamilyName();
+  updateFamilyTitle();applyTransform();renderAll();
+}
 init();
 </script>
 </body>
