@@ -67,7 +67,7 @@ keep the file.
 | File | Role |
 |---|---|
 | `index.html` | The whole page: structure, style and code |
-| `favicon.svg` | Tab icon: a gold leaf on a dark tile |
+| `favicon.svg` | Tab icon: the app leaf logo on a dark tile |
 | `.gitmessage` | Commit message template |
 
 There is no package manager and no build step. The HTML, the CSS and the
